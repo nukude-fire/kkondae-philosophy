@@ -1,0 +1,6 @@
+.scene-svg { display: block; width: 100%; height: auto; border-radius: 18px; overflow: hidden; }
+.char { animation: art-bob 2.4s ease-in-out infinite; }
+.bubble { animation: art-pop .35s cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+@keyframes art-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes art-pop { from { opacity: 0; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .char, .bubble { animation: none; } }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>꼰대철학 일러스트 갤러리</title>
+  <link rel="stylesheet" href="css/art.css">
+  <style>
+    body { margin: 0; padding: 24px; background: #f7f5fb; color: #2b2b2b; font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; }
+    main { max-width: 1400px; margin: auto; }
+    h1 { margin-bottom: 8px; } h2 { margin-top: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .scenes { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    figure { margin: 0; padding: 10px; border: 2px solid #2b2b2b; border-radius: 16px; background: #fff; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 6px; font-size: 14px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body><main>
+  <h1>꼰대철학 일러스트 갤러리</h1>
+  <p>캐릭터와 표정, 장면, 공자님을 한눈에 살펴보세요.</p>
+  <h2>캐릭터 × 표정</h2><div id="characters" class="grid"></div>
+  <h2>배경 샘플</h2><div id="scenes" class="grid scenes"></div>
+  <h2>공자님</h2><div id="confucius" class="grid"></div>
+</main>
+<script src="js/art/bg.js"></script>
+<script src="js/art/chars.js"></script>
+<script src="js/art/faces.js"></script>
+<script src="js/art/core.js"></script>
+<script>
+(function () {
+  var AP = window.ArtParts;
+  function add(id, svg, label) {
+    var figure = document.createElement('figure');
+    var picture = document.createElement('div');
+    var caption = document.createElement('figcaption');
+    picture.innerHTML = svg;
+    caption.textContent = label;
+    figure.appendChild(picture);
+    figure.appendChild(caption);
+    document.getElementById(id).appendChild(figure);
+  }
+  AP.charList.forEach(function (who) {
+    AP.faceList.forEach(function (face) {
+      var scale = AP.charScale[who] || 1;
+      var svg = '<svg viewBox="-90 -190 180 200" role="img" aria-label="' + who + ' ' + face + '"><g transform="scale(' + scale + ')">' + AP.chars[who](AP.faces[face]()) + '</g></svg>';
+      add('characters', svg, who + ' · ' + face);
+    });
+  });
+  ['식사', '직장', '가족', '길거리', '온라인'].forEach(function (setting) {
+    add('scenes', Art.renderScene({ setting: setting, art: { caption: setting + ' 이야기', chars: [{ who: 'dad', face: 'happy', say: '안녕!' }, { who: 'boy', face: 'awkward', say: '네, 아빠!' }], props: ['✨'] } }), setting);
+  });
+  ['hello', 'thumbsup', 'hmm', 'wow'].forEach(function (mood) {
+    add('confucius', Art.renderConfucius(mood), mood);
+  });
+})();
+</script>
+</body></html>
