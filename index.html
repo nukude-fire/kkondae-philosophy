@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7c6cf5" />
+  <title>꼰대철학 · 공자님 마음 읽기 챌린지</title>
+  <meta name="description" content="공자님이라면 어떻게 했을까? 오륜을 소재로 한 귀여운 가치관 챌린지 게임." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/art.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== 시작 화면 ===== -->
+    <section class="screen active" id="screen-start">
+      <div class="card start-card">
+        <div class="confucius-stage" id="start-confucius"></div>
+        <h1 class="title">꼰대<span class="title-accent">철학</span></h1>
+        <p class="subtitle">공자님 마음 읽기 챌린지</p>
+        <div class="field">
+          <label for="name-input">이름을 알려줘!</label>
+          <input id="name-input" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" autocomplete="off" />
+        </div>
+        <button class="btn btn-primary btn-big" id="btn-start">시작하기 🚀</button>
+        <div class="rules">
+          <h3>🎮 규칙</h3>
+          <ul>
+            <li>총 <b>10문제</b>가 나와요.</li>
+            <li>공자님 모범답을 맞히면 <b>+10점</b>.</li>
+            <li>이유를 한 줄 쓰면 <b>+2점 보너스</b>.</li>
+            <li>최대 <b>120점</b>! 점수 높으면 아빠가 용돈 추가 💰</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 퀴즈 화면 ===== -->
+    <section class="screen" id="screen-quiz">
+      <header class="quiz-top">
+        <div class="progress-row">
+          <span class="q-counter"><b id="q-num">1</b>/10</span>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </header>
+      <div class="card quiz-card">
+        <div class="art-stage" id="quiz-art"></div>
+        <div class="chips" id="quiz-chips"></div>
+        <h2 class="q-title" id="q-title"></h2>
+        <p class="q-scene" id="q-scene"></p>
+        <div class="choices" id="q-choices">
+          <button class="btn btn-choice" id="choice-a" data-choice="A"><span class="choice-tag">A</span><span class="choice-text" id="choice-a-text"></span></button>
+          <button class="btn btn-choice" id="choice-b" data-choice="B"><span class="choice-tag">B</span><span class="choice-text" id="choice-b-text"></span></button>
+        </div>
+        <div class="reason-box" id="reason-box" hidden>
+          <label for="reason-input">왜 그렇게 골랐어? <span class="muted">(선택 · 5자 이상이면 +2점)</span></label>
+          <input id="reason-input" type="text" maxlength="60" placeholder="이유 한 줄 (안 써도 제출 가능)" autocomplete="off" />
+          <button class="btn btn-primary" id="btn-submit">제출하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 문제별 결과 화면 ===== -->
+    <section class="screen" id="screen-feedback">
+      <div class="card feedback-card">
+        <div class="verdict" id="verdict"></div>
+        <div class="confucius-stage small" id="feedback-confucius"></div>
+        <div class="info-card confucius-card">
+          <div class="info-label">💬 공자님이라면…</div>
+          <p id="fb-confucius"></p>
+        </div>
+        <div class="info-card cite-card" id="cite-card">
+          <div class="info-label" id="cite-label">📖 출처</div>
+          <p class="cite-han" id="cite-han"></p>
+          <p class="cite-ko" id="cite-ko"></p>
+          <p class="cite-src" id="cite-src"></p>
+        </div>
+        <details class="info-card view-card">
+          <summary>👀 A의 시선 / B의 시선</summary>
+          <p class="view-a"><b>A</b> <span id="fb-explainA"></span></p>
+          <p class="view-b"><b>B</b> <span id="fb-explainB"></span></p>
+        </details>
+        <div class="info-card q-card">
+          <div class="info-label">🗣️ 아빠랑 이야기해 보기</div>
+          <p id="fb-question"></p>
+        </div>
+        <button class="btn btn-primary btn-big" id="btn-next">다음 →</button>
+      </div>
+    </section>
+
+    <!-- ===== 최종 화면 ===== -->
+    <section class="screen" id="screen-final">
+      <div class="card final-card">
+        <div class="confucius-stage" id="final-confucius"></div>
+        <h2 class="final-name" id="final-name"></h2>
+        <div class="score-big"><span id="final-score">0</span><span class="score-max">/120</span></div>
+        <div class="index-badge">유교 지수 <b id="final-index">0</b>%</div>
+        <div class="grade-title" id="final-grade"></div>
+        <div class="radar-wrap">
+          <h3 class="section-label">인의예지신 레이더</h3>
+          <div id="radar-stage"></div>
+          <div class="radar-legend" id="radar-legend"></div>
+        </div>
+        <div class="summary-wrap">
+          <h3 class="section-label">문제별 요약</h3>
+          <ul class="summary-list" id="summary-list"></ul>
+        </div>
+        <div class="final-actions">
+          <button class="btn btn-primary btn-big" id="btn-share">📨 아빠한테 결과 보내기</button>
+          <button class="btn btn-ghost" id="btn-again">🔄 한 판 더</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  </div>
+
+  <!-- 시나리오 데이터 -->
+  <script src="data/scenarios.js"></script>
+  <!-- 일러스트 시스템 (다른 작업자가 작성; 없어도 대체 그림으로 동작) -->
+  <script src="js/art/bg.js"></script>
+  <script src="js/art/chars.js"></script>
+  <script src="js/art/faces.js"></script>
+  <script src="js/art/core.js"></script>
+  <!-- 게임 본체 -->
+  <script src="js/radar.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
