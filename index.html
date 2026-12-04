@@ -28,8 +28,7 @@
           <ul>
             <li>총 <b>10문제</b>가 나와요.</li>
             <li>공자님 모범답을 맞히면 <b>+10점</b>.</li>
-            <li>이유를 한 줄 쓰면 <b>+2점 보너스</b>.</li>
-            <li>최대 <b>120점</b>! 점수 높으면 아빠가 용돈 추가 💰</li>
+            <li>최대 <b>100점</b>! 점수 높으면 아빠가 용돈 추가 💰</li>
           </ul>
         </div>
       </div>
@@ -48,14 +47,10 @@
         <div class="chips" id="quiz-chips"></div>
         <h2 class="q-title" id="q-title"></h2>
         <p class="q-scene" id="q-scene"></p>
+        <p class="q-ask" id="q-ask">나라면?</p>
         <div class="choices" id="q-choices">
           <button class="btn btn-choice" id="choice-a" data-choice="A"><span class="choice-tag">A</span><span class="choice-text" id="choice-a-text"></span></button>
           <button class="btn btn-choice" id="choice-b" data-choice="B"><span class="choice-tag">B</span><span class="choice-text" id="choice-b-text"></span></button>
-        </div>
-        <div class="reason-box" id="reason-box" hidden>
-          <label for="reason-input">왜 그렇게 골랐어? <span class="muted">(선택 · 5자 이상이면 +2점)</span></label>
-          <input id="reason-input" type="text" maxlength="60" placeholder="이유 한 줄 (안 써도 제출 가능)" autocomplete="off" />
-          <button class="btn btn-primary" id="btn-submit">제출하기</button>
         </div>
       </div>
     </section>
@@ -72,6 +67,7 @@
         <div class="info-card cite-card" id="cite-card">
           <div class="info-label" id="cite-label">📖 출처</div>
           <p class="cite-han" id="cite-han"></p>
+          <p class="cite-yomi" id="cite-yomi"></p>
           <p class="cite-ko" id="cite-ko"></p>
           <p class="cite-src" id="cite-src"></p>
         </div>
@@ -93,7 +89,7 @@
       <div class="card final-card">
         <div class="confucius-stage" id="final-confucius"></div>
         <h2 class="final-name" id="final-name"></h2>
-        <div class="score-big"><span id="final-score">0</span><span class="score-max">/120</span></div>
+        <div class="score-big"><span id="final-score">0</span><span class="score-max">/100</span></div>
         <div class="index-badge">유교 지수 <b id="final-index">0</b>%</div>
         <div class="grade-title" id="final-grade"></div>
         <div class="radar-wrap">

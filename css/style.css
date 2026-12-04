@@ -196,7 +196,8 @@ input[type="text"]:focus { border-color: var(--primary); background: #fff; }
 .chip-vir { background: #fff0d9; color: #d98a16; }
 
 .q-title { font-size: 21px; font-weight: 900; margin: 4px 0 10px; line-height: 1.35; }
-.q-scene { font-size: 15px; line-height: 1.75; color: #45424f; margin: 0 0 18px; }
+.q-scene { font-size: 16px; line-height: 1.7; color: #45424f; margin: 0 0 14px; }
+.q-ask { font-size: 18px; font-weight: 900; color: #5b3fd6; margin: 0 0 10px; }
 
 .choices { display: flex; flex-direction: column; gap: 10px; }
 .btn-choice {
@@ -222,7 +223,7 @@ input[type="text"]:focus { border-color: var(--primary); background: #fff; }
   font-size: 15px;
 }
 .btn-choice[data-choice="B"] .choice-tag { background: var(--pink); }
-.choice-text { font-size: 15px; }
+.choice-text { font-size: 17px; font-weight: 700; line-height: 1.4; }
 .btn-choice.selected {
   border-color: var(--primary);
   background: #f0ecff;
@@ -262,6 +263,8 @@ input[type="text"]:focus { border-color: var(--primary); background: #fff; }
   margin: 2px 0 6px !important; letter-spacing: 2px;
 }
 .cite-han:empty { display: none; }
+.cite-yomi { font-size: 17px; font-weight: 800; color: #b3541e !important; margin: 2px 0 6px !important; }
+.cite-yomi:empty { display: none; }
 .cite-ko { font-size: 15px; color: #555 !important; }
 .cite-src { font-size: 12px !important; color: var(--muted) !important; margin-top: 6px !important; }
 

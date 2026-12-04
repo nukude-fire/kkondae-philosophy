@@ -12,7 +12,7 @@
     { key: "신", han: "信", full: "신(信)" }
   ];
   var TARGET_Q = 10;
-  var PER_Q = 12;          // 정답 10 + 보너스 2
+  var PER_Q = 10;          // 정답 10점
   var RECENT_MAX = 30;
   var WHO_EMOJI = {
     dad: "👨", mom: "👩", boy: "👦", girl: "👧", kid: "🧒",
@@ -150,7 +150,6 @@
   function renderQuestion() {
     var sc = state.round[state.idx];
     var total = state.round.length;
-    el("q-num").textContent = state.idx + 1;
     document.querySelector(".q-counter").innerHTML = "<b>" + (state.idx + 1) + "</b>/" + total;
     el("progress-fill").style.width = ((state.idx) / total * 100 + 100 / total) + "%";
 
@@ -161,41 +160,40 @@
       '<span class="chip chip-vir">' + esc(sc.virtue) + "</span>";
     el("q-title").textContent = sc.title;
     el("q-scene").textContent = sc.scene;
+    el("q-ask").textContent = "🤔 " + (sc.ask || "나라면?");
     el("choice-a-text").textContent = sc.a;
     el("choice-b-text").textContent = sc.b;
 
     state.choice = null;
     el("choice-a").classList.remove("selected", "dim");
     el("choice-b").classList.remove("selected", "dim");
-    el("reason-box").hidden = true;
-    el("reason-input").value = "";
+    state.locked = false;
   }
 
   function selectChoice(ch) {
+    if (state.locked) return;
+    state.locked = true;
     state.choice = ch;
     el("choice-a").classList.toggle("selected", ch === "A");
     el("choice-b").classList.toggle("selected", ch === "B");
     el("choice-a").classList.toggle("dim", ch !== "A");
     el("choice-b").classList.toggle("dim", ch !== "B");
-    el("reason-box").hidden = false;
-    el("reason-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setTimeout(submitAnswer, 350);
   }
 
   function submitAnswer() {
     if (!state.choice) return;
     var sc = state.round[state.idx];
-    var reason = (el("reason-input").value || "").trim();
     var correct = state.choice === sc.answer;
-    var bonus = reason.length >= 5 ? 2 : 0;
     state.answers.push({
-      scenario: sc, myChoice: state.choice, reason: reason,
-      correct: correct, bonus: bonus, gained: (correct ? 10 : 0) + bonus
+      scenario: sc, myChoice: state.choice,
+      correct: correct, gained: correct ? 10 : 0
     });
-    renderFeedback(sc, correct, reason);
+    renderFeedback(sc, correct);
   }
 
   // ---- 문제별 결과 ----
-  function renderFeedback(sc, correct, reason) {
+  function renderFeedback(sc, correct) {
     var v = el("verdict");
     v.className = "verdict " + (correct ? "correct" : "wrong");
     v.textContent = correct ? "정답이에요! 🎉" : "흠… 공자님은 달랐어요 🤔";
@@ -205,6 +203,7 @@
     var cite = sc.cite || {};
     el("cite-label").textContent = cite.paraphrase ? "📝 취지 풀이" : "📖 출처";
     el("cite-han").textContent = cite.han || "";
+    el("cite-yomi").textContent = cite.han && cite.yomi ? "👉 읽는 법: " + cite.yomi : "";
     el("cite-ko").textContent = cite.ko || "";
     el("cite-src").textContent = cite.src ? "— " + cite.src : "";
 
@@ -247,9 +246,9 @@
 
   function gradeOf(norm) {
     if (norm <= 30) return "자유로운 영혼";
-    if (norm <= 60) return "꼰대 꿈나무";
-    if (norm <= 90) return "예의 바른 MZ";
-    if (norm <= 110) return "걸어다니는 논어";
+    if (norm <= 50) return "꼰대 꿈나무";
+    if (norm <= 70) return "예의 바른 MZ";
+    if (norm <= 90) return "걸어다니는 논어";
     return "공자님 수제자";
   }
 
@@ -265,11 +264,11 @@
     state.answers.forEach(function (a) { score += a.gained; });
     var maxScore = state.answers.length * PER_Q;
     var indexPct = maxScore ? Math.round(score / maxScore * 100) : 0;
-    var norm = indexPct * 1.2; // 120점 환산 등급
+    var norm = indexPct; // 100점 만점 등급
     var grade = gradeOf(norm);
     var virtues = computeVirtues();
 
-    el("final-confucius").innerHTML = confuciusMarkup(norm >= 90 ? "wow" : "thumbsup");
+    el("final-confucius").innerHTML = confuciusMarkup(norm >= 80 ? "wow" : "thumbsup");
     el("final-name").textContent = "🎓 " + state.name;
     el("final-score").textContent = score;
     document.querySelector(".score-max").textContent = "/" + maxScore;
@@ -289,8 +288,7 @@
       var mark = a.correct ? "✅" : "❌";
       var meta = "내 선택 <b>" + a.myChoice + "</b>" +
         (a.correct ? " · 모범답 👍" : " · 모범답 <b>" + sc.answer + "</b>") +
-        (a.bonus ? " · 보너스 +2" : "") +
-        "<br>이유: " + (a.reason ? esc(a.reason) : "(안 씀)");
+        "<br>고른 행동: " + esc(a.myChoice === "A" ? sc.a : sc.b);
       return '<li><div class="summary-head"><span class="summary-mark">' + mark +
         '</span><span class="summary-title">' + (i + 1) + ". " + esc(sc.title) +
         '</span></div><div class="summary-meta">' + meta + "</div></li>";
@@ -304,7 +302,8 @@
       answers: state.answers.map(function (a) {
         return {
           title: a.scenario.title, myChoice: a.myChoice,
-          answer: a.scenario.answer, correct: a.correct, reason: a.reason
+          answer: a.scenario.answer, correct: a.correct,
+          text: a.myChoice === "A" ? a.scenario.a : a.scenario.b
         };
       })
     };
@@ -364,7 +363,6 @@
     });
     el("choice-a").addEventListener("click", function () { selectChoice("A"); });
     el("choice-b").addEventListener("click", function () { selectChoice("B"); });
-    el("btn-submit").addEventListener("click", submitAnswer);
     el("btn-next").addEventListener("click", nextQuestion);
     el("btn-share").addEventListener("click", shareResult);
     el("btn-again").addEventListener("click", function () {

@@ -26,7 +26,7 @@
       var line = (i + 1) + ". " + mark + " " + a.title + " · 내 선택 " + a.myChoice;
       if (!a.correct) line += " (모범답 " + a.answer + ")";
       L.push(line);
-      L.push("   이유: " + (a.reason ? a.reason : "(안 씀)"));
+      if (a.text) L.push("   고른 행동: " + a.text);
     });
     L.push("");
     L.push("용돈 추가 부탁해요 아빠 🙏");
