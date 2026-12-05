@@ -369,3 +369,6 @@ input[type="text"]:focus { border-color: var(--primary); background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
 }
+
+.tips-link { display: block; margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px; background: #fff3e6; border: 1.5px solid #ffd8b5; color: #c4521a; font-weight: 800; font-size: 14px; text-decoration: none; line-height: 1.5; text-align: left; }
+.tips-link:active { transform: scale(.98); }
