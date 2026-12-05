@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff8a3d" />
+  <title>꼰대의 인생 꿀팁 · 겪어 봐야 아는 생활 지혜 퀴즈</title>
+  <meta name="description" content="교통사고, 전세 계약, 첫 알바, 보이스피싱… 상황별 에피소드로 배우는 20대 생활 꿀팁 퀴즈. 공식 근거까지 알려 드려요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="꼰대의 인생 꿀팁" />
+  <meta property="og:title" content="꼰대의 인생 꿀팁 · 겪어 봐야 아는 생활 지혜 퀴즈" />
+  <meta property="og:description" content="교통사고, 전세 계약, 첫 알바, 보이스피싱… 상황별 에피소드로 배우는 20대 생활 꿀팁. 공식 근거까지!" />
+  <meta property="og:url" content="https://nukude-fire.github.io/kkondae-philosophy/tips/" />
+  <meta property="og:image" content="https://nukude-fire.github.io/kkondae-philosophy/tips/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="꼰대의 인생 꿀팁" />
+  <meta name="twitter:description" content="상황별 에피소드로 배우는 20대 생활 꿀팁 퀴즈" />
+  <meta name="twitter:image" content="https://nukude-fire.github.io/kkondae-philosophy/tips/og.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/art.css" />
+  <link rel="stylesheet" href="css/tips.css" />
+</head>
+<body class="tips">
+  <div id="app">
+
+    <!-- ===== 시작: 에피소드 고르기 ===== -->
+    <section class="screen active" id="screen-start">
+      <div class="card start-card">
+        <a class="crosslink" href="../">← 꼰대철학 (공자님 생각 비교 게임)</a>
+        <div class="coach-stage" id="start-coach"></div>
+        <h1 class="title">꼰대의 <span class="title-accent">인생 꿀팁</span></h1>
+        <p class="subtitle">겪어 봐야 아는 걸, 미리 알려줄게</p>
+        <div class="field">
+          <label for="name-input">이름을 알려줘!</label>
+          <input id="name-input" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" autocomplete="off" />
+        </div>
+        <h3 class="section-label">🎬 에피소드를 골라요</h3>
+        <div class="ep-grid" id="ep-grid"><p class="muted">불러오는 중…</p></div>
+        <div class="rules">
+          <h3>🎮 규칙</h3>
+          <ul>
+            <li>에피소드마다 상황이 흘러가는 순서대로 <b>10문제</b>.</li>
+            <li>더 현명한 선택을 고르면 <b>+10점</b>, 만점은 <b>100점</b>.</li>
+            <li>고를 때마다 꼰대 한마디, 실제로 할 일, <b>공식 근거</b>를 알려줘요.</li>
+            <li>80점 넘으면 에피소드 <b>배지</b> 획득! 🏅</li>
+          </ul>
+          <p class="disclaimer">※ 일반적인 생활 정보예요. 내 상황에 꼭 맞는 판단은 대한법률구조공단(132)·관계 기관에 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 퀴즈 ===== -->
+    <section class="screen" id="screen-quiz">
+      <header class="quiz-top">
+        <div class="ep-name" id="q-ep"></div>
+        <div class="progress-row">
+          <span class="q-counter"><b>1</b>/10</span>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </header>
+      <div class="card quiz-card">
+        <div class="art-stage" id="quiz-art"></div>
+        <h2 class="q-title" id="q-title"></h2>
+        <p class="q-scene" id="q-scene"></p>
+        <p class="q-ask" id="q-ask">나라면?</p>
+        <div class="choices">
+          <button class="btn btn-choice" id="choice-a" data-choice="A"><span class="choice-tag">A</span><span class="choice-text" id="choice-a-text"></span></button>
+          <button class="btn btn-choice" id="choice-b" data-choice="B"><span class="choice-tag">B</span><span class="choice-text" id="choice-b-text"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 해설 ===== -->
+    <section class="screen" id="screen-feedback">
+      <div class="card feedback-card">
+        <div class="verdict" id="verdict"></div>
+        <div class="coach-stage small" id="feedback-coach"></div>
+        <div class="info-card kk-card">
+          <div class="info-label">🧓 꼰대 한마디</div>
+          <p id="fb-kkondae"></p>
+        </div>
+        <div class="info-card loss-card" id="loss-card">
+          <div class="info-label">💸 이렇게 하면 손해 봐요</div>
+          <p id="fb-loss"></p>
+        </div>
+        <div class="info-card steps-card">
+          <div class="info-label">✅ 실제로는 이렇게</div>
+          <ol id="fb-steps"></ol>
+        </div>
+        <div class="info-card caution-card" id="caution-card">
+          <div class="info-label">⚠️ 여기서 선 넘으면 안 돼요</div>
+          <p id="fb-caution"></p>
+        </div>
+        <div class="info-card basis-card">
+          <div class="info-label">📜 공식 근거</div>
+          <ul id="fb-basis"></ul>
+        </div>
+        <button class="btn btn-primary btn-big" id="btn-next">다음 →</button>
+      </div>
+    </section>
+
+    <!-- ===== 결과 ===== -->
+    <section class="screen" id="screen-final">
+      <div class="card final-card">
+        <div class="coach-stage" id="final-coach"></div>
+        <div class="final-ep" id="final-ep"></div>
+        <h2 class="final-name" id="final-name"></h2>
+        <div class="score-big"><span id="final-score">0</span><span class="score-max">/100</span></div>
+        <div class="badge" id="final-badge"></div>
+        <div class="summary-wrap">
+          <h3 class="section-label">문제별 요약</h3>
+          <ul class="summary-list" id="summary-list"></ul>
+        </div>
+        <div class="final-actions">
+          <button class="btn btn-primary btn-big" id="btn-share">📨 결과 공유하기</button>
+          <button class="btn btn-ghost" id="btn-again">🔄 이 에피소드 다시</button>
+          <button class="btn btn-ghost" id="btn-home">🎬 다른 에피소드</button>
+        </div>
+        <a class="crosslink bottom" href="../">🎓 꼰대철학도 해 보기 →</a>
+      </div>
+    </section>
+
+  </div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/episodes.js"></script>
+  <script src="../js/art/bg.js"></script>
+  <script src="../js/art/chars.js"></script>
+  <script src="../js/art/faces.js"></script>
+  <script src="../js/art/core.js"></script>
+  <script src="js/tips.js"></script>
+</body>
+</html>
