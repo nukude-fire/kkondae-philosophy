@@ -244,8 +244,8 @@ input[type="text"]:focus { border-color: var(--primary); background: #fff; }
   font-weight: 900;
   margin: 2px 0 2px;
 }
-.verdict.correct { color: var(--good); }
-.verdict.wrong { color: var(--coral); }
+.verdict.same { color: var(--primary-dark); }
+.verdict.diff { color: #c44d8a; }
 
 .info-card {
   background: #faf9ff;
@@ -284,12 +284,15 @@ input[type="text"]:focus { border-color: var(--primary); background: #fff; }
 .view-card p:first-of-type { margin-top: 2px; }
 .view-card b { color: var(--primary); }
 
+.modern-card { background: #eef8ff; border-color: #c8e4f7; }
+.modern-card .info-label { color: #1a7aa8; }
 .q-card { background: #eefaf7; border-color: #cdeee8; }
 .q-card .info-label { color: #1c998f; }
 
 /* ===== 최종 화면 ===== */
 .final-card { text-align: center; }
 .final-name { font-size: 20px; margin: 2px 0 4px; font-weight: 800; }
+.sync-label { font-size: 15px; font-weight: 800; color: var(--primary-dark); margin: 6px 0 2px; }
 .score-big { font-size: 52px; font-weight: 900; color: var(--primary); line-height: 1.1; }
 .score-max { font-size: 24px; color: var(--muted); font-weight: 800; }
 .index-badge {

@@ -12,7 +12,6 @@
     { key: "신", han: "信", full: "신(信)" }
   ];
   var TARGET_Q = 10;
-  var PER_Q = 10;          // 정답 10점
   var RECENT_MAX = 30;
   var WHO_EMOJI = {
     dad: "👨", mom: "👩", boy: "👦", girl: "👧", kid: "🧒",
@@ -184,20 +183,19 @@
   function submitAnswer() {
     if (!state.choice) return;
     var sc = state.round[state.idx];
-    var correct = state.choice === sc.answer;
+    var same = state.choice === sc.answer;
     state.answers.push({
-      scenario: sc, myChoice: state.choice,
-      correct: correct, gained: correct ? 10 : 0
+      scenario: sc, myChoice: state.choice, same: same
     });
-    renderFeedback(sc, correct);
+    renderFeedback(sc, same);
   }
 
   // ---- 문제별 결과 ----
-  function renderFeedback(sc, correct) {
+  function renderFeedback(sc, same) {
     var v = el("verdict");
-    v.className = "verdict " + (correct ? "correct" : "wrong");
-    v.textContent = correct ? "정답이에요! 🎉" : "흠… 공자님은 달랐어요 🤔";
-    el("feedback-confucius").innerHTML = confuciusMarkup(correct ? "thumbsup" : "hmm");
+    v.className = "verdict " + (same ? "same" : "diff");
+    v.textContent = same ? "공자님과 같은 생각! ✨" : "공자님과 다른 생각! 🌈";
+    el("feedback-confucius").innerHTML = confuciusMarkup(same ? "thumbsup" : "wow");
     el("fb-confucius").textContent = sc.confucius || "";
 
     var cite = sc.cite || {};
@@ -207,14 +205,11 @@
     el("cite-ko").textContent = cite.ko || "";
     el("cite-src").textContent = cite.src ? "— " + cite.src : "";
 
-    el("fb-explainA").textContent = sc.explainA || "";
-    el("fb-explainB").textContent = sc.explainB || "";
+    el("fb-modern").textContent = sc.modern || "";
     el("fb-question").textContent = sc.question || "";
-    var det = document.querySelector(".view-card");
-    if (det) det.open = false;
 
     show("screen-feedback");
-    if (correct) confetti();
+    confetti();
   }
 
   function nextQuestion() {
@@ -230,26 +225,26 @@
   // ---- 최종 결과 ----
   function computeVirtues() {
     var map = {};
-    VIRTUES.forEach(function (vv) { map[vv.key] = { correct: 0, total: 0 }; });
+    VIRTUES.forEach(function (vv) { map[vv.key] = { matched: 0, total: 0 }; });
     state.answers.forEach(function (a) {
       var k = virtueKeyOf(a.scenario.virtue);
-      if (k && map[k]) { map[k].total++; if (a.correct) map[k].correct++; }
+      if (k && map[k]) { map[k].total++; if (a.same) map[k].matched++; }
     });
     return VIRTUES.map(function (vv) {
       var m = map[vv.key];
       return {
-        han: vv.full, label: vv.key, correct: m.correct, total: m.total,
-        asked: m.total > 0, ratio: m.total > 0 ? m.correct / m.total : 0
+        han: vv.full, label: vv.key, matched: m.matched, total: m.total,
+        asked: m.total > 0, ratio: m.total > 0 ? m.matched / m.total : 0
       };
     });
   }
 
   function gradeOf(norm) {
-    if (norm <= 30) return "자유로운 영혼";
-    if (norm <= 50) return "꼰대 꿈나무";
-    if (norm <= 70) return "예의 바른 MZ";
-    if (norm <= 90) return "걸어다니는 논어";
-    return "공자님 수제자";
+    if (norm <= 20) return "신인류 향도사";
+    if (norm <= 40) return "나만의 길을 가는 사람";
+    if (norm <= 60) return "시대를 넘나드는 사이";
+    if (norm <= 80) return "공자님 단골 손님";
+    return "공자님 영혼의 단짝";
   }
 
   function nowStr() {
@@ -260,35 +255,31 @@
   }
 
   function renderFinal() {
-    var score = 0;
-    state.answers.forEach(function (a) { score += a.gained; });
-    var maxScore = state.answers.length * PER_Q;
-    var indexPct = maxScore ? Math.round(score / maxScore * 100) : 0;
-    var norm = indexPct; // 100점 만점 등급
-    var grade = gradeOf(norm);
+    var matched = 0;
+    state.answers.forEach(function (a) { if (a.same) matched++; });
+    var total = state.answers.length;
+    var sync = total ? Math.round(matched / total * 100) : 0;
+    var grade = gradeOf(sync);
     var virtues = computeVirtues();
 
-    el("final-confucius").innerHTML = confuciusMarkup(norm >= 80 ? "wow" : "thumbsup");
+    el("final-confucius").innerHTML = confuciusMarkup((sync >= 80 || sync <= 20) ? "wow" : "thumbsup");
     el("final-name").textContent = "🎓 " + state.name;
-    el("final-score").textContent = score;
-    document.querySelector(".score-max").textContent = "/" + maxScore;
-    el("final-index").textContent = indexPct;
+    el("final-score").textContent = sync;
     el("final-grade").textContent = grade;
 
     // 레이더
     if (window.Radar) el("radar-stage").innerHTML = window.Radar.render(virtues);
     el("radar-legend").innerHTML = virtues.map(function (vv) {
       return '<span class="' + (vv.asked ? "" : "none") + '">' +
-        esc(vv.han) + (vv.asked ? " " + vv.correct + "/" + vv.total : " 출제X") + "</span>";
+        esc(vv.han) + (vv.asked ? " " + vv.matched + "/" + vv.total : " 출제X") + "</span>";
     }).join("");
 
     // 문제별 요약
     el("summary-list").innerHTML = state.answers.map(function (a, i) {
       var sc = a.scenario;
-      var mark = a.correct ? "✅" : "❌";
-      var meta = "내 선택 <b>" + a.myChoice + "</b>" +
-        (a.correct ? " · 모범답 👍" : " · 모범답 <b>" + sc.answer + "</b>") +
-        "<br>고른 행동: " + esc(a.myChoice === "A" ? sc.a : sc.b);
+      var mark = a.same ? "✨" : "🌈";
+      var meta = (a.same ? "공자님과 같은 생각" : "공자님과 다른 생각") +
+        "<br>내 생각: " + esc(a.myChoice === "A" ? sc.a : sc.b);
       return '<li><div class="summary-head"><span class="summary-mark">' + mark +
         '</span><span class="summary-title">' + (i + 1) + ". " + esc(sc.title) +
         '</span></div><div class="summary-meta">' + meta + "</div></li>";
@@ -296,13 +287,12 @@
 
     // 공유용 데이터 저장
     state.result = {
-      name: state.name, dateStr: nowStr(), score: score, maxScore: maxScore,
-      indexPct: indexPct, grade: grade, link: location.href,
+      name: state.name, dateStr: nowStr(),
+      sync: sync, grade: grade, link: location.href,
       virtues: virtues,
       answers: state.answers.map(function (a) {
         return {
-          title: a.scenario.title, myChoice: a.myChoice,
-          answer: a.scenario.answer, correct: a.correct,
+          title: a.scenario.title, myChoice: a.myChoice, same: a.same,
           text: a.myChoice === "A" ? a.scenario.a : a.scenario.b
         };
       })

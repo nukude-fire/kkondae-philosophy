@@ -4,17 +4,17 @@
 
   function buildText(r) {
     var L = [];
-    L.push("🎓 꼰대철학 · 공자님 마음 읽기 챌린지");
+    L.push("🎓 꼰대철학 · 내 생각, 공자님 생각");
     L.push("");
     L.push("👤 " + r.name);
     L.push("🗓 " + r.dateStr);
-    L.push("⭐ 점수 " + r.score + "/" + r.maxScore + " (유교지수 " + r.indexPct + "%)");
-    L.push("🏅 등급: " + r.grade);
+    L.push("💫 공자 싱크로율 " + r.sync + "%");
+    L.push("🏅 칭호: " + r.grade);
     L.push("");
-    L.push("── 덕목별 ──");
+    L.push("── 덕목별 싱크로 ──");
     r.virtues.forEach(function (v) {
       if (v.asked) {
-        L.push(v.han + " " + v.correct + "/" + v.total);
+        L.push(v.han + " " + v.matched + "/" + v.total);
       } else {
         L.push(v.han + " 출제 안 됨");
       }
@@ -22,14 +22,12 @@
     L.push("");
     L.push("── 문제별 ──");
     r.answers.forEach(function (a, i) {
-      var mark = a.correct ? "✅" : "❌";
-      var line = (i + 1) + ". " + mark + " " + a.title + " · 내 선택 " + a.myChoice;
-      if (!a.correct) line += " (모범답 " + a.answer + ")";
-      L.push(line);
-      if (a.text) L.push("   고른 행동: " + a.text);
+      var mark = a.same ? "✨ 같은 생각" : "🌈 다른 생각";
+      L.push((i + 1) + ". " + mark + " · " + a.title);
+      if (a.text) L.push("   내 생각: " + a.text);
     });
     L.push("");
-    L.push("용돈 추가 부탁해요 아빠 🙏");
+    L.push("오늘 생각, 이야기해 봐요 아빠 🙏");
     L.push(r.link);
     return L.join("\n");
   }

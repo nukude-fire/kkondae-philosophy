@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#7c6cf5" />
-  <title>꼰대철학 · 공자님 마음 읽기 챌린지</title>
-  <meta name="description" content="공자님이라면 어떻게 했을까? 오륜을 소재로 한 귀여운 가치관 챌린지 게임." />
+  <title>꼰대철학 · 내 생각, 공자님 생각</title>
+  <meta name="description" content="내 생각과 공자님 생각, 요즘 생각을 비교해 보는 가치관 게임. 정답은 없어요." />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/art.css" />
 </head>
@@ -17,7 +17,7 @@
       <div class="card start-card">
         <div class="confucius-stage" id="start-confucius"></div>
         <h1 class="title">꼰대<span class="title-accent">철학</span></h1>
-        <p class="subtitle">공자님 마음 읽기 챌린지</p>
+        <p class="subtitle">내 생각, 공자님 생각 비교하기</p>
         <div class="field">
           <label for="name-input">이름을 알려줘!</label>
           <input id="name-input" type="text" maxlength="12" placeholder="닉네임 입력 (최대 12자)" autocomplete="off" />
@@ -27,8 +27,9 @@
           <h3>🎮 규칙</h3>
           <ul>
             <li>총 <b>10문제</b>가 나와요.</li>
-            <li>공자님 모범답을 맞히면 <b>+10점</b>.</li>
-            <li>최대 <b>100점</b>! 점수 높으면 아빠가 용돈 추가 💰</li>
+            <li>나라면 어떻게 할지, <b>내 생각</b>을 골라요. 정답은 없어요.</li>
+            <li>고르면 공자님 생각과 요즘 생각을 나란히 보여 줘요.</li>
+            <li>마지막에 <b>공자 싱크로율</b>이 나와요. 높든 낮든 재미있는 칭호가 붙어요.</li>
           </ul>
         </div>
       </div>
@@ -61,7 +62,7 @@
         <div class="verdict" id="verdict"></div>
         <div class="confucius-stage small" id="feedback-confucius"></div>
         <div class="info-card confucius-card">
-          <div class="info-label">💬 공자님이라면…</div>
+          <div class="info-label">💬 공자님은 이렇게 생각했어요</div>
           <p id="fb-confucius"></p>
         </div>
         <div class="info-card cite-card" id="cite-card">
@@ -71,11 +72,10 @@
           <p class="cite-ko" id="cite-ko"></p>
           <p class="cite-src" id="cite-src"></p>
         </div>
-        <details class="info-card view-card">
-          <summary>👀 A의 시선 / B의 시선</summary>
-          <p class="view-a"><b>A</b> <span id="fb-explainA"></span></p>
-          <p class="view-b"><b>B</b> <span id="fb-explainB"></span></p>
-        </details>
+        <div class="info-card modern-card">
+          <div class="info-label">🌱 요즘은 이렇게도 생각해요</div>
+          <p id="fb-modern"></p>
+        </div>
         <div class="info-card q-card">
           <div class="info-label">🗣️ 아빠랑 이야기해 보기</div>
           <p id="fb-question"></p>
@@ -89,8 +89,8 @@
       <div class="card final-card">
         <div class="confucius-stage" id="final-confucius"></div>
         <h2 class="final-name" id="final-name"></h2>
-        <div class="score-big"><span id="final-score">0</span><span class="score-max">/100</span></div>
-        <div class="index-badge">유교 지수 <b id="final-index">0</b>%</div>
+        <div class="sync-label">공자 싱크로율</div>
+        <div class="score-big"><span id="final-score">0</span><span class="score-max">%</span></div>
         <div class="grade-title" id="final-grade"></div>
         <div class="radar-wrap">
           <h3 class="section-label">인의예지신 레이더</h3>
