@@ -1,0 +1,30 @@
+name: build-og-images
+on:
+  push:
+    paths:
+      - "og-src/**"
+      - ".github/workflows/og-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer and Korean fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin fonts-noto-cjk
+      - name: Render SVG to PNG
+        run: |
+          rsvg-convert -w 1200 -h 630 og-src/main.svg -o og.png
+          rsvg-convert -w 1200 -h 630 og-src/tips.svg -o tips/og.png
+      - name: Commit images
+        run: |
+          git config user.name "og-bot"
+          git config user.email "og-bot@users.noreply.github.com"
+          git add og.png tips/og.png
+          git diff --cached --quiet && exit 0
+          git commit -m "OG 미리보기 이미지 생성 (og-src → PNG)"
+          git push
